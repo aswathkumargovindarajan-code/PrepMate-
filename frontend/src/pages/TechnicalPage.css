@@ -1,0 +1,277 @@
+
+.tech-page {
+  min-height: 100vh;
+  background: #f4f7fc;
+  color: #17233d;
+  padding-bottom: 50px;
+}
+
+.tech-topbar {
+  height: 75px;
+  padding: 0 8%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e8edf5;
+}
+
+.tech-logo {
+  color: #2457d6;
+  font-size: 24px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.tech-back {
+  color: #52617a;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.tech-container {
+  width: min(850px, 90%);
+  margin: 55px auto;
+}
+
+.tech-heading {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.tech-tag {
+  display: inline-block;
+  background: #e4ebff;
+  color: #315bd4;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  padding: 9px 16px;
+  border-radius: 30px;
+}
+
+.tech-heading h1 {
+  font-size: clamp(28px, 5vw, 40px);
+  margin: 17px 0 10px;
+  color: #17233d;
+}
+
+.tech-heading p {
+  color: #748097;
+  font-size: 15px;
+}
+
+.tech-card,
+.tech-result {
+  background: #ffffff;
+  border: 1px solid #e7ebf3;
+  border-radius: 22px;
+  padding: 35px;
+  box-shadow: 0 15px 45px rgba(32, 53, 95, 0.07);
+}
+
+.tech-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #66748c;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tech-info span:first-child {
+  color: #315bd4;
+  background: #edf1ff;
+  padding: 7px 12px;
+  border-radius: 20px;
+}
+
+.tech-progress {
+  width: 100%;
+  height: 8px;
+  background: #edf0f6;
+  border-radius: 20px;
+  margin: 22px 0 30px;
+  overflow: hidden;
+}
+
+.tech-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #315bd4, #56b9e9);
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.tech-question {
+  font-size: 23px;
+  line-height: 1.5;
+  margin-bottom: 25px;
+  color: #1d2a45;
+}
+
+.tech-options {
+  display: grid;
+  gap: 13px;
+}
+
+.tech-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 16px;
+  border: 1px solid #e0e6f0;
+  border-radius: 13px;
+  background: #ffffff;
+  text-align: left;
+  color: #35435c;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.tech-option:hover:not(:disabled) {
+  border-color: #315bd4;
+  background: #f6f8ff;
+}
+
+.tech-option span {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #edf1f8;
+  color: #53617a;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.tech-option.correct {
+  border-color: #1caa70;
+  background: #effbf5;
+  color: #168457;
+}
+
+.tech-option.correct span {
+  background: #d5f5e5;
+  color: #168457;
+}
+
+.tech-option.wrong {
+  border-color: #e45b63;
+  background: #fff2f2;
+  color: #cb3f49;
+}
+
+.tech-option.wrong span {
+  background: #ffe0e2;
+  color: #cb3f49;
+}
+
+.tech-option:disabled {
+  cursor: default;
+}
+
+.tech-feedback {
+  margin-top: 22px;
+  padding: 17px;
+  background: #f3f7ff;
+  border-radius: 12px;
+  border-left: 4px solid #315bd4;
+}
+
+.tech-feedback strong {
+  color: #315bd4;
+}
+
+.tech-feedback p {
+  margin: 8px 0 0;
+  color: #66748c;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.tech-next {
+  width: 100%;
+  margin-top: 25px;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: #315bd4;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.tech-next:hover:not(:disabled) {
+  background: #2348b6;
+  transform: translateY(-2px);
+}
+
+.tech-next:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tech-result {
+  text-align: center;
+}
+
+.tech-result-icon {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+.tech-result h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.tech-result > p {
+  color: #748097;
+}
+
+.tech-score {
+  font-size: 52px;
+  font-weight: 900;
+  color: #315bd4;
+  margin: 25px 0;
+}
+
+.tech-message {
+  line-height: 1.6;
+}
+
+.tech-home {
+  display: block;
+  margin-top: 20px;
+  color: #315bd4;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .tech-topbar {
+    padding: 0 5%;
+  }
+
+  .tech-container {
+    margin: 35px auto;
+  }
+
+  .tech-card,
+  .tech-result {
+    padding: 22px 17px;
+  }
+
+  .tech-question {
+    font-size: 19px;
+  }
+
+  .tech-info {
+    font-size: 12px;
+  }
+}

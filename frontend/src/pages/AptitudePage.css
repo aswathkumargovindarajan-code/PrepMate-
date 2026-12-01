@@ -1,0 +1,337 @@
+/* =====================================================
+   Aptitude Practice page
+   Every class starts with "apt-" so it never clashes with the homepage.
+   Colours (--ink, --blue, --mint, --coral ...) come from App.css.
+   ===================================================== */
+
+.apt-page {
+  min-height: 100vh;
+}
+
+/* ---------- Top bar (same look as the homepage navbar) ---------- */
+.apt-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* keeps content aligned to a 1120px column on wide screens */
+  padding: 14px max(24px, calc((100% - 1120px) / 2));
+  background: rgba(245, 247, 252, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Back to Dashboard link */
+.apt-back {
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  transition: color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.apt-back:hover {
+  color: var(--blue);
+  border-color: var(--blue);
+  transform: translateY(-1px);
+}
+
+/* ---------- Page layout ---------- */
+.apt-main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+.apt-title {
+  margin-bottom: 24px;
+}
+
+.apt-title h1 {
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.apt-title p {
+  margin-top: 6px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Quiz card ---------- */
+.apt-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 32px;
+  box-shadow: 0 10px 30px rgba(15, 27, 61, 0.07);
+}
+
+.apt-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* Topic label (Quantitative, Logical reasoning, Verbal ability) */
+.apt-tag {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #e4ecff;
+  color: var(--blue);
+}
+
+/* ---------- Progress bar ---------- */
+/* .bar-track and .bar-fill come from App.css; here we only add spacing and animation */
+.apt-progress {
+  margin-bottom: 26px;
+}
+
+.apt-progress .bar-fill {
+  transition: width 0.4s ease;
+}
+
+/* ---------- Question ---------- */
+.apt-question {
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* ---------- Answer buttons ---------- */
+.apt-options {
+  display: grid;
+  gap: 12px;
+}
+
+.apt-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 18px;
+  text-align: left;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.apt-option:hover {
+  border-color: var(--blue);
+  background: #eef3ff;
+  transform: translateX(3px);
+}
+
+/* A, B, C, D badge */
+.apt-letter {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* After answering: correct option turns green */
+.apt-option.correct {
+  border-color: var(--mint);
+  background: #dcf6ee;
+  cursor: default;
+  transform: none;
+}
+
+.apt-option.correct .apt-letter {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: var(--white);
+}
+
+/* After answering: the wrong option the student chose turns red */
+.apt-option.wrong {
+  border-color: var(--coral);
+  background: #ffe3df;
+  cursor: default;
+  transform: none;
+}
+
+.apt-option.wrong .apt-letter {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: var(--white);
+}
+
+/* After answering: the remaining options fade out */
+.apt-option.dim {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.apt-option.dim:hover {
+  border-color: var(--line);
+  background: var(--paper);
+  transform: none;
+}
+
+/* ---------- Correct / wrong feedback message ---------- */
+.apt-feedback {
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.apt-feedback.good {
+  background: #dcf6ee;
+  color: #0b7a58;
+}
+
+.apt-feedback.bad {
+  background: #ffe3df;
+  color: #c43525;
+}
+
+/* ---------- Buttons (Next question, Try again) ---------- */
+.apt-next {
+  margin-top: 24px;
+  padding: 13px 30px;
+  border: none;
+  border-radius: 999px;
+  background: var(--blue);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.apt-next:hover:not(:disabled) {
+  background: #1f56e0;
+  transform: translateY(-2px);
+}
+
+/* Next button is greyed out until an answer is chosen */
+.apt-next:disabled {
+  background: var(--line);
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}
+
+.apt-next:focus-visible,
+.apt-option:focus-visible,
+.apt-secondary:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* ---------- Final score ---------- */
+.apt-result {
+  padding: 48px 32px;
+  text-align: center;
+}
+
+.apt-result-label {
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.apt-result-score {
+  margin: 6px 0;
+  font-family: "Sora", sans-serif;
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--blue);
+}
+
+.apt-result-message {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.apt-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Back to Dashboard link on the result card */
+.apt-secondary {
+  margin-top: 24px;
+  padding: 11px 26px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  font-weight: 700;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.apt-secondary:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 520px) {
+  .apt-topbar {
+    padding: 12px 16px;
+  }
+
+  .apt-back {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+
+  .apt-main {
+    padding: 28px 16px 60px;
+  }
+
+  .apt-card {
+    padding: 22px 18px;
+    border-radius: 22px;
+  }
+
+  .apt-question {
+    font-size: 1.15rem;
+  }
+
+  .apt-option {
+    padding: 12px 14px;
+  }
+
+  .apt-result {
+    padding: 36px 20px;
+  }
+
+  .apt-result-score {
+    font-size: 3.2rem;
+  }
+
+  .apt-next,
+  .apt-secondary {
+    width: 100%;
+    text-align: center;
+  }
+}
